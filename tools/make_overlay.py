@@ -1,10 +1,10 @@
-"""Build the 1080x1920 transparent overlay: controller buttons (top right)
+"""Build the 720x1280 transparent overlay (same size as the reference): controller buttons (top right)
 and the instruction caption (bottom left), white monospace text on black
 highlight boxes, with the buttons drawn inline in the text."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1080, 1920
+W, H = 720, 1280
 SS = 2  # supersampling for smooth edges
 FONT = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf"
 
@@ -43,16 +43,14 @@ def build(out_path):
     d = ImageDraw.Draw(img)
 
     # Controller buttons, diamond layout in the top-right corner
-    r = 86 * SS
-    cx, cy = 790 * SS, 400 * SS
-    gap = 150 * SS
-    button(d, cx, cy - gap, r, "triangle")
-    button(d, cx - gap, cy, r, "square")
-    button(d, cx + gap, cy, r, "circle")
-    button(d, cx, cy + gap, r, "cross")
+    r = 62 * SS
+    button(d, 515 * SS, 160 * SS, r, "triangle")
+    button(d, 372 * SS, 302 * SS, r, "square")
+    button(d, 657 * SS, 302 * SS, r, "circle")
+    button(d, 515 * SS, 442 * SS, r, "cross")
 
     # Caption
-    size = 58 * SS
+    size = 40 * SS
     font = ImageFont.truetype(FONT, size)
     lines = [
         ["Hold", ("circle",), "to make her"],
@@ -61,12 +59,12 @@ def build(out_path):
         ["Tap", ("cross",), "2 times to"],
         ['give her a "tip"'],
     ]
-    x0 = 44 * SS
-    y = 1290 * SS
-    line_h = 96 * SS
-    pad_x, pad_y = 14 * SS, 10 * SS
+    x0 = 30 * SS
+    y = 830 * SS
+    line_h = 72 * SS
+    pad_x, pad_y = 10 * SS, 7 * SS
     icon_r = int(size * 0.6)
-    gap_i = 12 * SS
+    gap_i = 8 * SS
     asc, desc = font.getmetrics()
     for parts in lines:
         # measure
@@ -77,7 +75,7 @@ def build(out_path):
         top = y - pad_y
         bottom = y + asc + desc * 0.3 + pad_y
         d.rounded_rectangle([x0 - pad_x, top, x0 + total + pad_x, bottom],
-                            radius=10 * SS, fill=(0, 0, 0, 255))
+                            radius=7 * SS, fill=(0, 0, 0, 255))
         x = x0
         mid = (top + bottom) / 2
         for p, wdt in zip(parts, widths):
