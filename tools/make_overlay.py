@@ -43,14 +43,14 @@ def build(out_path):
     d = ImageDraw.Draw(img)
 
     # Controller buttons, diamond layout in the top-right corner
-    r = 62 * SS
-    button(d, 515 * SS, 160 * SS, r, "triangle")
-    button(d, 372 * SS, 302 * SS, r, "square")
-    button(d, 657 * SS, 302 * SS, r, "circle")
-    button(d, 515 * SS, 442 * SS, r, "cross")
+    r = 54 * SS
+    button(d, 480 * SS, 170 * SS, r, "triangle")
+    button(d, 356 * SS, 294 * SS, r, "square")
+    button(d, 604 * SS, 294 * SS, r, "circle")
+    button(d, 480 * SS, 418 * SS, r, "cross")
 
     # Caption
-    size = 40 * SS
+    size = 33 * SS
     font = ImageFont.truetype(FONT, size)
     lines = [
         ["Hold", ("circle",), "to make her"],
@@ -60,8 +60,8 @@ def build(out_path):
         ['give her a "tip"'],
     ]
     x0 = 30 * SS
-    y = 830 * SS
-    line_h = 72 * SS
+    y = 870 * SS
+    line_h = 60 * SS
     pad_x, pad_y = 10 * SS, 7 * SS
     icon_r = int(size * 0.6)
     gap_i = 8 * SS
