@@ -1,12 +1,12 @@
 """Build the 720x1280 transparent overlay (same size as the reference): controller buttons (top right)
-and the instruction caption (bottom left), white monospace text on black
-highlight boxes, with the buttons drawn inline in the text."""
+and the instruction caption (bottom left), white monospace text with a thin black
+outline (as in the reference), with the buttons drawn inline in the text."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 720, 1280
 SS = 2  # supersampling for smooth edges
-FONT = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf"
+FONT = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
 
 GREEN = (46, 214, 140, 255)
 RED = (235, 64, 72, 255)
@@ -74,14 +74,15 @@ def build(out_path):
         total = sum(widths)
         top = y - pad_y
         bottom = y + asc + desc * 0.3 + pad_y
-        d.rounded_rectangle([x0 - pad_x, top, x0 + total + pad_x, bottom],
-                            radius=7 * SS, fill=(0, 0, 0, 255))
         x = x0
         mid = (top + bottom) / 2
         for p, wdt in zip(parts, widths):
             if isinstance(p, tuple):
                 button(d, x + gap_i + icon_r, mid, icon_r, p[0])
             else:
+                # black outline first, then the full white letter on top
+                d.text((x, y), p, font=font, fill=(0, 0, 0, 255),
+                       stroke_width=2 * SS, stroke_fill=(0, 0, 0, 255))
                 d.text((x, y), p, font=font, fill=(255, 255, 255, 255))
             x += wdt
         y += line_h
