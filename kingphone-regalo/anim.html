@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kingphone · Regala primero</title>
+<style>
+@font-face{font-family:IDB;src:url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IDM;src:url(fonts/InterDisplay-Medium.otf)}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+body.preview{background:#00FF00}
+svg{display:block}
+.b{font-family:IDB}
+.m{font-family:IDM}
+text{letter-spacing:-0.012em;white-space:pre}
+</style>
+</head>
+<body>
+<svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0.35" y2="1">
+    <stop offset="0" stop-color="#FF8A5C"/>
+    <stop offset="0.45" stop-color="#E0336E"/>
+    <stop offset="1" stop-color="#5B1A9E"/>
+  </linearGradient>
+  <linearGradient id="wallOld" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#3B6FD8"/>
+    <stop offset="1" stop-color="#2A1F6E"/>
+  </linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1D3FA8"/>
+    <stop offset="1" stop-color="#4F8BFF"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="clipBack"><rect x="-144" y="-304" width="288" height="608" rx="53"/></clipPath>
+  <clipPath id="clipGiftPhone"><rect x="-400" y="-2000" width="800" height="2240"/></clipPath>
+  <clipPath id="clipNewScreen"><rect x="-134" y="-294" width="268" height="588" rx="44"/></clipPath>
+  <clipPath id="clipOldScreen"><rect x="-122" y="-266" width="244" height="532" rx="36"/></clipPath>
+</defs>
+<g id="root"></g>
+</svg>
+
+<script>
+/* ------------------------------------------------------------------ */
+/* Helpers                                                             */
+/* ------------------------------------------------------------------ */
+const WH = '#FFFFFF', YE = '#F5C518', DK = '#161616', TRACK = '#2A2A2A';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const eOC = x => 1 - Math.pow(1 - x, 3);
+const eIOC = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eOB = (x, k = 1.70158) => { const c3 = k + 1; return 1 + c3 * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); };
+const eIB = (x, k = 1.70158) => { const c3 = k + 1; return c3 * x * x * x - k * x * x; };
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+
+function tf(el, x, y, s = 1, r = 0, sx = 1) {
+  if (s <= 0.0005) { el.setAttribute('display', 'none'); return; }
+  el.removeAttribute('display');
+  el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(3)}) scale(${(s * sx).toFixed(4)} ${s.toFixed(4)})`);
+}
+// pop in with overshoot, pop out with anticipation
+function popIO(t, tin, tout = null, din = .5, dout = .26) {
+  if (t < tin) return 0;
+  let s = eOB(P(t, tin, tin + din));
+  if (tout !== null && t > tout) s *= Math.max(0, 1 - eIB(P(t, tout, tout + dout)));
+  return Math.max(0, s);
+}
+function add(parent, html) {
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = html;
+  parent.appendChild(g);
+  return g;
+}
+// seeded random
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+/* Text line: segments [text, 'b'|'m', color] centred on (0,0) */
+function line(segs, size) {
+  const t = segs.map(([s, w, c]) => `<tspan class="${w}" fill="${c}">${s}</tspan>`).join('');
+  return `<text x="0" y="${(size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size}">${t}</text>`;
+}
+const LINES = []; // {g, cx, cy, maxW}
+function mkLine(parent, segs, size, cx, cy, maxW = 960) {
+  const g = add(parent, line(segs, size));
+  const o = { g, cx, cy, maxW, size };
+  LINES.push(o);
+  return o;
+}
+function fitLines() {
+  for (const o of LINES) {
+    const tx = o.g.querySelector('text');
+    const w = tx.getComputedTextLength();
+    if (w > o.maxW) {
+      const ns = o.size * o.maxW / w;
+      tx.setAttribute('font-size', ns.toFixed(1));
+      tx.setAttribute('y', (ns * 0.36).toFixed(1));
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Artwork                                                             */
+/* ------------------------------------------------------------------ */
+const CH = { edge: '#4A1020', body: '#6E1B2D', plate: '#83263C', panel: '#63182A', ring: '#2E0A13' };
+
+function lens(x, y) {
+  return `<g transform="translate(${x} ${y})">
+    <circle r="44" fill="${CH.ring}"/>
+    <circle r="37" fill="#121212"/>
+    <circle r="27" fill="#1B2240"/>
+    <circle r="14" fill="#2E3F78"/>
+    <circle cx="-9" cy="-9" r="6" fill="#8FA4EE"/>
+  </g>`;
+}
+// iPhone 18 Pro Max (back), Cherry, 300 x 620 centred on origin
+function phoneBack(id) {
+  return `<g id="${id}">
+    <rect x="153" y="-150" width="7" height="95" rx="3" fill="${CH.edge}"/>
+    <rect x="153" y="60" width="7" height="70" rx="3" fill="${CH.edge}"/>
+    <rect x="-160" y="-200" width="7" height="48" rx="3" fill="${CH.edge}"/>
+    <rect x="-160" y="-130" width="7" height="80" rx="3" fill="${CH.edge}"/>
+    <rect x="-150" y="-310" width="300" height="620" rx="58" fill="${CH.edge}"/>
+    <rect x="-144" y="-304" width="288" height="608" rx="53" fill="${CH.body}"/>
+    <rect x="-112" y="-30" width="224" height="300" rx="34" fill="${CH.panel}"/>
+    <path d="M -144 -98 L -144 -251 A 53 53 0 0 1 -91 -304 L 91 -304 A 53 53 0 0 1 144 -251 L 144 -98 Z" fill="${CH.plate}"/>
+    <rect x="-144" y="-100" width="288" height="5" fill="${CH.edge}"/>
+    ${lens(-80, -250)}${lens(-80, -152)}${lens(2, -201)}
+    <circle cx="88" cy="-250" r="20" fill="${CH.ring}"/><circle cx="88" cy="-250" r="15" fill="#F6E9CC"/>
+    <circle cx="88" cy="-152" r="20" fill="${CH.ring}"/><circle cx="88" cy="-152" r="15" fill="#151515"/>
+    <circle cx="70" cy="-201" r="5" fill="${CH.ring}"/>
+    <g clip-path="url(#clipBack)"><rect id="${id}-shine" x="-120" y="-400" width="110" height="800" fill="url(#shine)" transform="rotate(20) translate(-400 0)"/></g>
+  </g>`;
+}
+// iPhone 18 Pro Max (front), Cherry frame, smaller Dynamic Island
+function phoneFront(id, inner = '') {
+  return `<g id="${id}">
+    <rect x="153" y="-150" width="7" height="95" rx="3" fill="${CH.edge}"/>
+    <rect x="-160" y="-200" width="7" height="48" rx="3" fill="${CH.edge}"/>
+    <rect x="-160" y="-130" width="7" height="80" rx="3" fill="${CH.edge}"/>
+    <rect x="-150" y="-310" width="300" height="620" rx="58" fill="${CH.body}"/>
+    <rect x="-143" y="-303" width="286" height="606" rx="52" fill="#080808"/>
+    <rect x="-134" y="-294" width="268" height="588" rx="44" fill="url(#wall)"/>
+    <g clip-path="url(#clipNewScreen)">
+      <circle cx="90" cy="150" r="150" fill="#F2497A" opacity="0.55"/>
+      <circle cx="-110" cy="-40" r="120" fill="#FF9F6B" opacity="0.45"/>
+      ${inner}
+    </g>
+    <rect x="-30" y="-282" width="60" height="19" rx="9.5" fill="#000"/>
+  </g>`;
+}
+// previous iPhone (front), with notch
+function phoneOld(id, inner = '') {
+  return `<g id="${id}">
+    <rect x="139" y="-140" width="7" height="85" rx="3" fill="#7E93AB"/>
+    <rect x="-146" y="-180" width="7" height="44" rx="3" fill="#7E93AB"/>
+    <rect x="-146" y="-118" width="7" height="72" rx="3" fill="#7E93AB"/>
+    <rect x="-140" y="-284" width="280" height="568" rx="54" fill="#A9BED6"/>
+    <rect x="-133" y="-277" width="266" height="554" rx="48" fill="#080808"/>
+    <rect x="-122" y="-266" width="244" height="532" rx="38" fill="url(#wallOld)"/>
+    <g clip-path="url(#clipOldScreen)">
+      <circle cx="-80" cy="170" r="160" fill="#5B4BC4" opacity="0.5"/>
+      ${inner}
+    </g>
+    <path d="M -62 -270 L 62 -270 L 62 -258 A 18 18 0 0 1 44 -240 L -44 -240 A 18 18 0 0 1 -62 -258 Z" fill="#080808"/>
+  </g>`;
+}
+const ICON_COLORS = ['#FF3B30', '#FF9500', '#FFCC00', '#0A84FF', '#5E5CE6', '#BF5AF2', '#FF2D55', '#64D2FF',
+  '#FFFFFF', '#FF6B3D', '#0A84FF', '#FFCC00', '#FF2D55', '#5E5CE6', '#FF9500', '#64D2FF',
+  '#BF5AF2', '#FF3B30', '#FFFFFF', '#FF9500'];
+function iconGlyph(i) {
+  const c = ICON_COLORS[i] === '#FFFFFF' ? '#FF3B30' : '#FFFFFF';
+  switch (i % 5) {
+    case 0: return `<circle r="9" fill="${c}"/>`;
+    case 1: return `<path d="M -6 -10 L 11 0 L -6 10 Z" fill="${c}"/>`;
+    case 2: return `<rect x="-11" y="-3" width="22" height="6" rx="3" fill="${c}"/><rect x="-3" y="-11" width="6" height="22" rx="3" fill="${c}"/>`;
+    case 3: return `<path d="M 0 10 C -14 0 -12 -12 -4 -10 C -1 -9 0 -6 0 -5 C 0 -6 1 -9 4 -10 C 12 -12 14 0 0 10 Z" fill="${c}"/>`;
+    default: return `<rect x="-10" y="-8" width="20" height="16" rx="4" fill="none" stroke="${c}" stroke-width="4"/>`;
+  }
+}
+function appIcon(i) {
+  return `<rect x="-23" y="-23" width="46" height="46" rx="12" fill="${ICON_COLORS[i]}"/>${iconGlyph(i)}`;
+}
+// grid slot positions (phone-local)
+const GRID = [];
+for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) GRID.push([-87 + c * 58, -175 + r * 70]);
+
+function star(fill, s = 1) {
+  return `<path transform="scale(${s})" d="M0,-30 C4,-5 5,-4 30,0 C5,4 4,5 0,30 C-4,5 -5,4 -30,0 C-5,-4 -4,-5 0,-30 Z" fill="${fill}"/>`;
+}
+function coin() {
+  return `<circle r="36" fill="#D99A00"/><circle r="30" fill="${YE}"/><circle r="23" fill="none" stroke="#E0A800" stroke-width="4"/>
+    <text class="b" x="0" y="14" text-anchor="middle" font-size="40" fill="#8A5A00">$</text>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scene                                                               */
+/* ------------------------------------------------------------------ */
+const root = $('root');
+const T1 = 0.7, T2 = 2.9, T3 = 5.1, T4 = 7.65, END = 10;
+
+// ---- Header ----
+const H1 = mkLine(root, [['Regala ', 'm', WH], ['primero', 'b', YE]], 108, 540, 232);
+const H2 = mkLine(root, [['entrega ', 'm', WH], ['su iPhone ', 'b', WH], ['después', 'b', YE]], 82, 540, 336);
+
+// ---- Step indicator ----
+const stepG = add(root, '');
+const NODE_X = [300, 460, 620, 780], NODE_Y = 452;
+const connectors = [];
+for (let i = 0; i < 3; i++) {
+  const g = add(stepG, `<rect x="${NODE_X[i] + 30}" y="${NODE_Y - 5}" width="100" height="10" rx="5" fill="${TRACK}"/>
+    <rect class="fill" x="${NODE_X[i] + 30}" y="${NODE_Y - 5}" width="0" height="10" rx="5" fill="${YE}"/>`);
+  connectors.push(g);
+}
+const nodes = [];
+for (let i = 0; i < 4; i++) {
+  const g = add(stepG, `
+    <circle class="halo" r="47" fill="none" stroke="${YE}" stroke-width="6"/>
+    <circle class="bg" r="36" fill="${TRACK}"/>
+    <text class="num b" x="0" y="15" text-anchor="middle" font-size="42" fill="${WH}">${i + 1}</text>
+    <path class="chk" d="M -15 1 L -4 12 L 16 -11" fill="none" stroke="${DK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`);
+  nodes.push(g);
+}
+
+// ---- Captions ----
+const CAP_Y1 = 1420, CAP_Y2 = 1512, CAP_S = 84;
+const caps = [
+  [mkLine(root, [['Paga ', 'b', WH], ['el iPhone', 'm', WH]], CAP_S, 540, CAP_Y1), mkLine(root, [['completo', 'b', YE]], CAP_S, 540, CAP_Y2)],
+  [mkLine(root, [['Regálalo', 'b', YE]], CAP_S, 540, CAP_Y1), mkLine(root, [['sin arruinar la ', 'm', WH], ['sorpresa', 'b', WH]], CAP_S, 540, CAP_Y2)],
+  [mkLine(root, [['Vengan con ', 'm', WH], ['su iPhone', 'b', YE]], CAP_S, 540, CAP_Y1), mkLine(root, [['y ', 'm', WH], ['pasamos los datos', 'b', WH]], CAP_S, 540, CAP_Y2)],
+  [mkLine(root, [['Te devolvemos', 'b', WH]], CAP_S, 540, CAP_Y1), mkLine(root, [['la ', 'm', WH], ['diferencia', 'b', YE]], CAP_S, 540, CAP_Y2)],
+];
+const FINAL = mkLine(root, [['Así de fácil en ', 'm', WH], ['Kingphone', 'b', YE]], 64, 540, 1622);
+
+// ---- STEP 1: pay in full ----
+const S1 = add(root, '');
+const s1Phone = add(S1, phoneBack('pb1'));
+const s1Label = mkLine(S1, [['iPhone 18 Pro Max', 'm', WH]], 42, 0, 0);
+const s1Card = add(S1, `
+  <rect x="-150" y="-95" width="300" height="190" rx="24" fill="url(#card)"/>
+  <rect x="-150" y="-40" width="300" height="34" fill="#132C7A"/>
+  <rect x="-115" y="10" width="54" height="42" rx="8" fill="${YE}"/>
+  <path d="M -98 10 L -98 52 M -78 10 L -78 52 M -115 31 L -61 31" stroke="#C99A00" stroke-width="3"/>
+  <path d="M 70 14 a 16 16 0 0 1 0 28 M 84 6 a 28 28 0 0 1 0 44 M 98 -2 a 40 40 0 0 1 0 60" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <rect x="-115" y="66" width="120" height="10" rx="5" fill="#A9C2FF"/>`);
+const s1Ring = add(S1, `
+  <circle r="104" fill="${DK}"/>
+  <circle r="80" fill="none" stroke="${TRACK}" stroke-width="20"/>
+  <circle class="arc" r="80" fill="none" stroke="${YE}" stroke-width="20" stroke-linecap="round"
+          transform="rotate(-90)" stroke-dasharray="0 1000"/>
+  <text class="pct b" x="0" y="17" text-anchor="middle" font-size="50" fill="${WH}">0%</text>
+  <g class="ok"><circle r="66" fill="${YE}"/>
+    <path d="M -30 2 L -8 24 L 32 -22" fill="none" stroke="${DK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+const s1Paid = mkLine(S1, [['Pagado', 'b', YE]], 54, 0, 0);
+
+// ---- STEP 2: gift ----
+const S2 = add(root, '');
+const s2Box = add(S2, '');
+const s2Inside = add(s2Box, `<rect x="-188" y="-12" width="376" height="40" rx="8" fill="#1A47B8"/>`);
+const s2PhoneWrap = add(s2Box, `<g clip-path="url(#clipGiftPhone)"><g class="ph">${phoneFront('pf2', `
+    <text class="m" x="0" y="-150" text-anchor="middle" font-size="34" fill="#FFFFFF">martes 24</text>
+    <text class="b" x="0" y="-62" text-anchor="middle" font-size="104" fill="#FFFFFF">9:41</text>`)}</g></g>`);
+const s2Body = add(s2Box, `
+  <rect x="-190" y="-10" width="380" height="250" rx="18" fill="#2E6BF2"/>
+  <rect x="-27" y="-10" width="54" height="250" fill="${YE}"/>
+  <rect x="-190" y="-10" width="380" height="14" fill="#245BD6"/>`);
+const s2Lid = add(s2Box, `
+  <path d="M -6 -78 C -70 -150 -120 -110 -60 -80 Z" fill="${YE}"/>
+  <path d="M 6 -78 C 70 -150 120 -110 60 -80 Z" fill="${YE}"/>
+  <path d="M -6 -78 C -50 -125 -85 -108 -55 -84 Z" fill="#D9A800"/>
+  <path d="M 6 -78 C 50 -125 85 -108 55 -84 Z" fill="#D9A800"/>
+  <rect x="-206" y="-80" width="412" height="80" rx="16" fill="#4C86FF"/>
+  <rect x="-30" y="-80" width="60" height="80" fill="${YE}"/>
+  <circle cx="0" cy="-80" r="16" fill="#E8B400"/>`);
+const confetti = [];
+const CONF_COL = [YE, '#FFFFFF', '#FF4D8D', '#3FA9FF', '#FF8A3D', '#B57BFF'];
+for (let i = 0; i < 54; i++) {
+  const g = add(S2, `<rect x="-8" y="-14" width="16" height="28" rx="4" fill="${CONF_COL[i % CONF_COL.length]}"/>`);
+  confetti.push({ g, x0: (rnd() - .5) * 160, vx: (rnd() - .5) * 1500, vy: -650 - rnd() * 520, vr: (rnd() - .5) * 1400, r0: rnd() * 180, d: rnd() * 0.12, sq: 0.5 + rnd() * 0.5 });
+}
+const sparkles = [[-230, -330, YE, 1.1], [235, -420, WH, .9], [-200, -560, WH, .7], [215, -210, YE, .8]].map(([x, y, c, s], i) => ({ g: add(S2, star(c, s)), x, y, i }));
+
+// ---- STEP 3 / 4: shared old phone ----
+const S3 = add(root, '');                 // new phone + progress (exits before step 4)
+const s3New = add(S3, phoneFront('pf3', ''));
+const s3NewLabel = mkLine(S3, [['iPhone 18 Pro Max', 'm', WH]], 38, 0, 0);
+const s3Prog = add(S3, `
+  <rect x="-330" y="-15" width="660" height="30" rx="15" fill="${TRACK}"/>
+  <rect class="bar" x="-330" y="-15" width="30" height="30" rx="15" fill="${YE}"/>`);
+const s3ProgTxt = add(S3, `<text class="pt" x="0" y="15" text-anchor="middle" font-size="44" style="white-space:pre"><tspan class="m" fill="${WH}">Pasando datos  </tspan><tspan class="b v" fill="${YE}">0%</tspan></text>`);
+const s3Arrow = add(S3, `<path d="M -48 0 L 30 0" stroke="${YE}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 10 -30 L 44 0 L 10 30" fill="none" stroke="${YE}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+const OLD = add(root, '');
+const oldPhone = add(OLD, phoneOld('po', ''));
+const oldIconsG = add(OLD, '');            // icons live in old-phone local space
+const icons = GRID.map((p, i) => ({ g: add(oldIconsG, appIcon(i)), p, i }));
+const oldScreenMsg = add(OLD, `<g>${coin()}</g>`);
+const oldLabelA = mkLine(root, [['Su iPhone anterior', 'm', WH]], 38, 0, 0);
+const oldLabelB = mkLine(root, [['Forma de pago', 'b', YE]], 42, 0, 0);
+
+// ---- STEP 4: refund ----
+const S4 = add(root, '');
+const wallet = add(S4, `
+  <rect x="-120" y="-150" width="160" height="96" rx="10" fill="#F4D35E" transform="rotate(-12)"/>
+  <rect x="-60" y="-160" width="160" height="96" rx="10" fill="#FFE27A" transform="rotate(8)"/>
+  <rect class="bill3" x="-90" y="-175" width="160" height="96" rx="10" fill="#F5C518" transform="rotate(-2)"/>
+  <rect x="-150" y="-95" width="300" height="200" rx="34" fill="#6B4430"/>
+  <rect x="-150" y="-95" width="300" height="40" rx="20" fill="#7E5239"/>
+  <path d="M 150 -20 L 70 -20 A 32 32 0 0 0 70 44 L 150 44 Z" fill="#53321F"/>
+  <circle cx="82" cy="12" r="13" fill="${YE}"/>`);
+const coins = [];
+for (let i = 0; i < 8; i++) coins.push(add(S4, coin()));
+const s4Arrow = add(S4, `<path d="M -40 0 L 26 0" stroke="${YE}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 6 -28 L 38 0 L 6 28" fill="none" stroke="${YE}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
+const s4Plus = mkLine(S4, [['a tu favor', 'b', YE]], 46, 0, 0);
+
+/* ------------------------------------------------------------------ */
+/* Timeline                                                            */
+/* ------------------------------------------------------------------ */
+function seekLine(o, t, tin, tout, dx = 0, dy = 0) {
+  tf(o.g, o.cx + dx, o.cy + dy, popIO(t, tin, tout, .45, .22));
+}
+
+function seek(t) {
+  // Header
+  seekLine(H1, t, 0.0, null);
+  seekLine(H2, t, 0.14, null);
+
+  // Step indicator
+  const STARTS = [T1, T2, T3, T4];
+  const DONE = [T2, T3, T4, 9.35];
+  for (let i = 0; i < 4; i++) {
+    const n = nodes[i];
+    const appear = popIO(t, 0.32 + i * 0.07, null, .45);
+    const active = t >= STARTS[i] && t < DONE[i];
+    const done = t >= DONE[i];
+    const pulse = t >= STARTS[i] ? 1 + 0.22 * Math.sin(Math.PI * P(t, STARTS[i], STARTS[i] + .35)) : 1;
+    const dpulse = t >= DONE[i] ? 1 + 0.18 * Math.sin(Math.PI * P(t, DONE[i], DONE[i] + .3)) : 1;
+    tf(n, NODE_X[i], NODE_Y, appear * pulse * dpulse);
+    n.querySelector('.bg').setAttribute('fill', (active || done) ? YE : TRACK);
+    const num = n.querySelector('.num');
+    num.setAttribute('fill', active ? DK : WH);
+    num.setAttribute('display', done ? 'none' : 'inline');
+    n.querySelector('.chk').setAttribute('display', done ? 'inline' : 'none');
+    n.querySelector('.halo').setAttribute('display', active ? 'inline' : 'none');
+  }
+  for (let i = 0; i < 3; i++) {
+    const c = connectors[i];
+    tf(c, 0, 0, popIO(t, 0.4 + i * 0.07, null, .3) > 0 ? 1 : 0);
+    const p = eIOC(P(t, DONE[i] - 0.05, DONE[i] + 0.3));
+    c.querySelector('.fill').setAttribute('width', (100 * p).toFixed(1));
+  }
+
+  // Captions
+  for (let i = 0; i < 4; i++) {
+    const tin = STARTS[i] + 0.12, tout = i < 3 ? STARTS[i + 1] - 0.18 : null;
+    seekLine(caps[i][0], t, tin, tout);
+    seekLine(caps[i][1], t, tin + 0.1, tout === null ? null : tout + 0.04);
+  }
+  seekLine(FINAL, t, 8.95, null);
+
+  /* ---------------- STEP 1 ---------------- */
+  {
+    const out = T2 - 0.25;
+    const sc = popIO(t, T1, out, .55, .25);
+    tf(S1, 0, 0, sc > 0 ? 1 : 0);
+    const ent = eOB(P(t, T1, T1 + .6));
+    const exitS = t > out ? Math.max(0, 1 - eIB(P(t, out, out + .25))) : 1;
+    const bob = Math.sin((t - T1) * 2.4) * 6;
+    tf(s1Phone, 540, 850 + bob, 0.95 * ent * exitS, lerp(-16, -4, ent) + Math.sin((t - T1) * 1.7) * 1.5);
+    // shine sweep
+    const sh = P(t, T1 + .55, T1 + 1.15);
+    $('pb1-shine').setAttribute('transform', `rotate(20) translate(${lerp(-380, 380, eIOC(sh))} 0)`);
+    tf(s1Label.g, 540, 1225, popIO(t, T1 + .2, out, .45, .22));
+    // card slides in & taps
+    const cIn = eOC(P(t, T1 + .25, T1 + .75));
+    const tap = Math.sin(Math.PI * P(t, T1 + .8, T1 + 1.05));
+    tf(s1Card, lerp(-260, 250, cIn) + tap * 40, 1060 - tap * 10, 0.85 * exitS * (cIn > 0 ? 1 : 0), -14 + tap * 4);
+    // ring
+    const ringS = popIO(t, T1 + .7, out, .45, .25);
+    tf(s1Ring, 832, 1050, ringS);
+    const pr = eIOC(P(t, T1 + .95, T1 + 1.65));
+    const circ = 2 * Math.PI * 80;
+    s1Ring.querySelector('.arc').setAttribute('stroke-dasharray', `${(circ * pr).toFixed(1)} 1000`);
+    s1Ring.querySelector('.arc').setAttribute('display', pr > 0.005 ? 'inline' : 'none');
+    s1Ring.querySelector('.pct').textContent = Math.round(pr * 100) + '%';
+    const okS = popIO(t, T1 + 1.7, null, .4);
+    const ok = s1Ring.querySelector('.ok');
+    if (okS <= 0) ok.setAttribute('display', 'none'); else { ok.removeAttribute('display'); ok.setAttribute('transform', `scale(${okS})`); }
+    s1Ring.querySelector('.pct').setAttribute('display', okS > 0.4 ? 'none' : 'inline');
+    tf(s1Paid.g, 832, 1200, popIO(t, T1 + 1.8, out, .4, .22));
+  }
+
+  /* ---------------- STEP 2 ---------------- */
+  {
+    const out = T3 - 0.25;
+    const vis = t >= T2 && t < out + .3;
+    tf(S2, 0, 0, vis ? 1 : 0);
+    const boxS = popIO(t, T2, out, .5, .26);
+    const wig = t > T2 + .45 && t < T2 + .85 ? Math.sin((t - T2 - .45) * 48) * 6 * (1 - P(t, T2 + .45, T2 + .85)) : 0;
+    const bx = 540, by = 1010;
+    tf(s2Box, bx, by, boxS * 1.12, wig);
+    // lid
+    const lp = P(t, T2 + .85, T2 + 1.35);
+    const le = eOC(lp);
+    const lidS = 1 - P(t, T2 + 1.15, T2 + 1.4);
+    const lg = s2Lid.firstElementChild ? s2Lid : s2Lid;
+    tf(s2Lid, lerp(0, 330, le), lerp(0, -300, le) + 420 * lp * lp, Math.max(0, lidS), lerp(0, 38, le));
+    // phone rises
+    const rp = eOB(P(t, T2 + .95, T2 + 1.5), 1.3);
+    const ph = s2PhoneWrap.querySelector('.ph');
+    const float = t > T2 + 1.5 ? Math.sin((t - T2 - 1.5) * 3) * 6 : 0;
+    ph.setAttribute('transform', `translate(0 ${lerp(330, -200, rp) + float}) scale(0.78)`);
+    // confetti
+    const ct = t - (T2 + .95);
+    for (const c of confetti) {
+      const tt = ct - c.d;
+      if (tt <= 0 || tt > 1.5 || t > out + .1) { c.g.setAttribute('display', 'none'); continue; }
+      const x = bx + c.x0 + c.vx * tt;
+      const y = by - 40 + c.vy * tt + 0.5 * 2100 * tt * tt;
+      const s = (1 - P(tt, 1.1, 1.5)) * boxS;
+      tf(c.g, x, y, s, c.r0 + c.vr * tt, Math.abs(Math.cos((tt * 9 + c.r0))) * c.sq + 0.15);
+    }
+    // sparkles around phone
+    for (const sp of sparkles) {
+      const st = t - (T2 + 1.35 + sp.i * 0.1);
+      const s = st > 0 ? (0.6 + 0.4 * Math.abs(Math.sin(st * 5 + sp.i))) * eOB(P(st, 0, .3)) : 0;
+      tf(sp.g, bx + sp.x, by + sp.y, s * boxS, st * 90);
+    }
+  }
+
+  /* ---------------- STEP 3 ---------------- */
+  const OX = 272, OY = 862, NX = 808, NY = 862, PS = 0.95, LBL_Y = 1208;
+  {
+    const out = T4 - 0.3;
+    const vis = t >= T3 && t < out + .3;
+    tf(S3, 0, 0, vis ? 1 : 0);
+    const nS = popIO(t, T3 + .15, out, .5, .26);
+    tf(s3New, NX, NY, nS * PS);
+    tf(s3NewLabel.g, NX, LBL_Y, popIO(t, T3 + .3, out, .45, .22));
+    tf(s3Arrow, 540, NY - 20, popIO(t, T3 + .4, out, .45, .22));
+    const progS = popIO(t, T3 + .45, out, .45, .22);
+    tf(s3Prog, 540, 1318, progS);
+    tf(s3ProgTxt, 540, 1270, progS);
+    // transfer
+    const FS = T3 + .7, STEP = 0.06, FD = 0.45;
+    const pr = P(t, FS, FS + STEP * 19 + FD);
+    s3Prog.querySelector('.bar').setAttribute('width', (30 + 630 * eIOC(pr)).toFixed(1));
+    s3ProgTxt.querySelector('.v').textContent = pr >= 1 ? '100% ✓' : Math.round(eIOC(pr) * 100) + '%';
+
+    const dxLocal = (NX - OX) / PS, dyLocal = (NY - OY) / PS;
+    for (const ic of icons) {
+      const st = FS + ic.i * STEP;
+      const fp = P(t, st, st + FD);
+      const [gx, gy] = ic.p;
+      if (fp <= 0) { tf(ic.g, gx, gy, 1); continue; }
+      const e = eIOC(fp);
+      const x0 = gx, y0 = gy, x1 = dxLocal + gx, y1 = dyLocal + gy;
+      const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 320;
+      const x = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * cx + e * e * x1;
+      const y = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * cy + e * e * y1;
+      let s = 1 + 0.35 * Math.sin(Math.PI * e);
+      if (fp >= 1) {
+        // landed: belongs to new phone, follow its pop-out
+        const land = 1 + 0.25 * Math.sin(Math.PI * P(t, st + FD, st + FD + .18));
+        const k = nS / PS * PS; // scale factor of new phone relative to rest
+        const kk = nS;
+        tf(ic.g, dxLocal + gx * kk, dyLocal + gy * kk, land * kk);
+        continue;
+      }
+      tf(ic.g, x, y, s, Math.sin(Math.PI * e) * 14);
+    }
+  }
+
+  /* ---------------- OLD PHONE (steps 3 & 4) ---------------- */
+  {
+    const oS = popIO(t, T3, null, .5);
+    const pulse = 1 + 0.07 * Math.sin(Math.PI * P(t, T4 + .1, T4 + .45));
+    tf(OLD, OX, OY, oS * PS * pulse);
+    tf(oldLabelA.g, OX, LBL_Y, popIO(t, T3 + .25, T4 - .1, .45, .22));
+    tf(oldLabelB.g, OX, LBL_Y, popIO(t, T4 + .1, null, .45));
+    tf(oldScreenMsg, 0, -10, popIO(t, T4 + .15, null, .5) * 2.4);
+  }
+
+  /* ---------------- STEP 4 ---------------- */
+  {
+    tf(S4, 0, 0, t >= T4 ? 1 : 0);
+    const WX = 805, WY = 900;
+    const wS = popIO(t, T4 + .2, null, .5);
+    // coins
+    const CS = T4 + .65, CST = 0.15, CFD = 0.5;
+    let bounce = 0;
+    coins.forEach((c, i) => {
+      const st = CS + i * CST;
+      const fp = P(t, st, st + CFD);
+      if (fp <= 0 || fp >= 1) { c.setAttribute('display', 'none'); }
+      if (t >= st + CFD) bounce = Math.max(bounce, Math.sin(Math.PI * P(t, st + CFD, st + CFD + .2)));
+      if (fp <= 0 || fp >= 1) return;
+      const e = eIOC(fp);
+      const x0 = OX, y0 = OY - 10, x1 = WX, y1 = WY - 40;
+      const cx = (x0 + x1) / 2, cy = 560;
+      const x = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * cx + e * e * x1;
+      const y = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * cy + e * e * y1;
+      const s = (0.7 + 0.5 * Math.sin(Math.PI * e)) * (1 - 0.4 * P(fp, .85, 1));
+      tf(c, x, y, s, 0, Math.abs(Math.cos(fp * Math.PI * 3)) * 0.9 + 0.1);
+    });
+    tf(wallet, WX, WY + 40 - bounce * 10, wS * 1.15 * (1 + bounce * 0.07));
+    tf(s4Arrow, 545, OY + 40, popIO(t, T4 + .3, null, .45));
+    tf(s4Plus.g, WX, LBL_Y, popIO(t, CS + CST * 3, null, .45));
+  }
+}
+
+window.ready = (async () => {
+  await document.fonts.load('40px IDB');
+  await document.fonts.load('40px IDM');
+  await document.fonts.ready;
+  fitLines();
+  seek(0);
+  return true;
+})();
+window.seek = seek;
+if (location.hash.startsWith('#t=')) window.ready.then(() => seek(parseFloat(location.hash.slice(3))));
+if (location.search.includes('preview')) document.body.classList.add('preview');
+</script>
+</body>
+</html>
