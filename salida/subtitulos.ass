@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,0,0,0,0,100,100,-1,0,1,1.5,4,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.27,Cap,,0,0,0,,{\fad(40,0)}¡Epa!
+Dialogue: 0,0:00:00.27,0:00:01.13,Cap,,0,0,0,,{\fad(40,0)}Acompáñame a contar
+Dialogue: 0,0:00:01.13,0:00:01.91,Cap,,0,0,0,,{\fad(40,0)}Todos los iPhone
+Dialogue: 0,0:00:01.91,0:00:02.63,Cap,,0,0,0,,{\fad(40,0)}Que llegaron
+Dialogue: 0,0:00:02.63,0:00:03.21,Cap,,0,0,0,,{\fad(40,0)}En este caso
+Dialogue: 0,0:00:03.21,0:00:04.41,Cap,,0,0,0,,{\fad(40,0)}Llegaron iPhone 14
+Dialogue: 0,0:00:04.41,0:00:05.93,Cap,,0,0,0,,{\fad(40,0)}En varios colores
+Dialogue: 0,0:00:05.93,0:00:07.47,Cap,,0,0,0,,{\fad(40,0)}Azul, medianoche
+Dialogue: 0,0:00:07.47,0:00:08.17,Cap,,0,0,0,,{\fad(40,0)}Lila
+Dialogue: 0,0:00:08.17,0:00:08.69,Cap,,0,0,0,,{\fad(40,0)}También tenemos
+Dialogue: 0,0:00:08.69,0:00:09.51,Cap,,0,0,0,,{\fad(40,0)}iPhone 13 Pro
+Dialogue: 0,0:00:09.51,0:00:11.09,Cap,,0,0,0,,{\fad(40,0)}De 128, 256
+Dialogue: 0,0:00:11.09,0:00:12.51,Cap,,0,0,0,,{\fad(40,0)}Nos llegó iPhone 15
+Dialogue: 0,0:00:12.53,0:00:13.19,Cap,,0,0,0,,{\fad(40,0)}También tenemos
+Dialogue: 0,0:00:13.19,0:00:14.35,Cap,,0,0,0,,{\fad(40,0)}15 Pro Max
+Dialogue: 0,0:00:14.35,0:00:15.17,Cap,,0,0,0,,{\fad(40,0)}También nos llegaron
+Dialogue: 0,0:00:15.17,0:00:16.51,Cap,,0,0,0,,{\fad(40,0)}17 Pro Max sellados
+Dialogue: 0,0:00:16.51,0:00:18.07,Cap,,0,0,0,,{\fad(40,0)}Tenemos 16 Pro Max
+Dialogue: 0,0:00:18.07,0:00:20.05,Cap,,0,0,0,,{\fad(40,0)}Clase A, 16 Pro
+Dialogue: 0,0:00:20.05,0:00:21.53,Cap,,0,0,0,,{\fad(40,0)}También tenemos disponibles
+Dialogue: 0,0:00:21.53,0:00:23.39,Cap,,0,0,0,,{\fad(40,0)}17 Pro Max Open Box
+Dialogue: 0,0:00:23.39,0:00:24.81,Cap,,0,0,0,,{\fad(40,0)}17 Pro Max sellados
+Dialogue: 0,0:00:24.81,0:00:26.11,Cap,,0,0,0,,{\fad(40,0)}Y los tres colores
+Dialogue: 0,0:00:26.11,0:00:27.81,Cap,,0,0,0,,{\fad(40,0)}De los 18 Pro Max
+Dialogue: 0,0:00:27.81,0:00:28.61,Cap,,0,0,0,,{\fad(40,0)}Glaciar, negro
+Dialogue: 0,0:00:28.61,0:00:29.41,Cap,,0,0,0,,{\fad(40,0)}Y burgundy
+Dialogue: 0,0:00:29.41,0:00:30.23,Cap,,0,0,0,,{\fad(40,0)}Y bueno, puede ser
+Dialogue: 0,0:00:30.23,0:00:30.77,Cap,,0,0,0,,{\fad(40,0)}Que vean muchos
+Dialogue: 0,0:00:30.77,0:00:31.83,Cap,,0,0,0,,{\fad(40,0)}iPhone 18 Pro Max
+Dialogue: 0,0:00:31.83,0:00:32.43,Cap,,0,0,0,,{\fad(40,0)}Pero por la fecha
+Dialogue: 0,0:00:32.43,0:00:32.89,Cap,,0,0,0,,{\fad(40,0)}De diciembre
+Dialogue: 0,0:00:32.89,0:00:34.27,Cap,,0,0,0,,{\fad(40,0)}Les recomiendo apartar
+Dialogue: 0,0:00:34.27,0:00:35.21,Cap,,0,0,0,,{\fad(40,0)}Y dar tu iPhone
+Dialogue: 0,0:00:35.21,0:00:36.15,Cap,,0,0,0,,{\fad(40,0)}Como forma de pago
+Dialogue: 0,0:00:36.15,0:00:36.87,Cap,,0,0,0,,{\fad(40,0)}Para que te lo lleves
+Dialogue: 0,0:00:36.87,0:00:37.63,Cap,,0,0,0,,{\fad(40,0)}Hay gente que tiene
+Dialogue: 0,0:00:37.63,0:00:38.89,Cap,,0,0,0,,{\fad(40,0)}iPhone de 700 dólares
+Dialogue: 0,0:00:38.89,0:00:39.93,Cap,,0,0,0,,{\fad(40,0)}Forro de 5 dólares
+Dialogue: 0,0:00:39.93,0:00:40.95,Cap,,0,0,0,,{\fad(40,0)}Y tiene la tapa así
+Dialogue: 0,0:00:40.95,0:00:42.59,Cap,,0,0,0,,{\fad(40,0)}Toda partida
