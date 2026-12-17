@@ -1,0 +1,348 @@
+{
+ "shots": [
+  {
+   "src": "V2/M/IMG_4106.mov",
+   "ss": 0.85,
+   "dur": 3.4,
+   "z0": 1.0,
+   "z1": 1.06,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4110.mov",
+   "ss": 0.75,
+   "dur": 2.6,
+   "z0": 1.0,
+   "z1": 1.05,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4100.mov",
+   "ss": 4.0,
+   "dur": 1.8,
+   "z0": 1.05,
+   "z1": 1.12,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/A/IMG_4101.mov",
+   "ss": 2.0,
+   "dur": 2.5,
+   "z0": 1.0,
+   "z1": 1.1,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4113.mov",
+   "ss": 1.0,
+   "dur": 3.2,
+   "z0": 1.0,
+   "z1": 1.05,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/A/IMG_4104.mov",
+   "ss": 0.4,
+   "dur": 2.3,
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4100.mov",
+   "ss": 8.0,
+   "dur": 1.45,
+   "z0": 1.0,
+   "z1": 1.05,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4113.mov",
+   "ss": 7.95,
+   "dur": 3.25,
+   "z0": 1.0,
+   "z1": 1.06,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/A/IMG_4103.mov",
+   "ss": 0.0,
+   "dur": 2.75,
+   "z0": 1.0,
+   "z1": 1.06,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4114.mov",
+   "ss": 3.15,
+   "dur": 1.95,
+   "z0": 1.0,
+   "z1": 1.03,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4114.mov",
+   "ss": 5.1,
+   "dur": 5.5,
+   "z0": 1.2,
+   "z1": 1.24,
+   "fx": 0.5,
+   "fy": 0.4
+  },
+  {
+   "src": "V2/M/IMG_4114.mov",
+   "ss": 10.6,
+   "dur": 2.1,
+   "z0": 1.0,
+   "z1": 1.03,
+   "fx": 0.5,
+   "fy": 0.5
+  }
+ ],
+ "audio": [
+  {
+   "src": "V2/M/IMG_4106.mov",
+   "ss": 0.85,
+   "dur": 3.8,
+   "at": 0,
+   "gain": 1.46,
+   "fi": 0.03,
+   "fo": 0.45,
+   "hp": 80
+  },
+  {
+   "src": "V2/M/IMG_4110.mov",
+   "ss": 0.4,
+   "dur": 6.85,
+   "at": 3.05,
+   "gain": 1.32,
+   "fi": 0.4,
+   "fo": 0.5,
+   "hp": 80
+  },
+  {
+   "src": "V2/M/IMG_4113.mov",
+   "ss": 0.0,
+   "dur": 11.7,
+   "at": 9.3,
+   "gain": 1.84,
+   "fi": 0.5,
+   "fo": 0.55,
+   "hp": 80
+  },
+  {
+   "src": "SFX/riser6.wav",
+   "ss": 0,
+   "dur": 3.42,
+   "at": 0,
+   "gain": 1.25,
+   "fi": 0.01,
+   "fo": 0.02
+  },
+  {
+   "src": "V2/M/IMG_4114.mov",
+   "ss": 0.2,
+   "dur": 12.55,
+   "at": 20.3,
+   "gain": 1.88,
+   "fi": 0.5,
+   "fo": 0.3,
+   "hp": 80
+  }
+ ],
+ "texts": [
+  {
+   "kind": "sub",
+   "lines": [
+    "Soy dueño de un negocio",
+    "en Venezuela"
+   ],
+   "start": 0.05,
+   "end": 1.62,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "y decidí aumentar",
+    "los precios."
+   ],
+   "start": 1.62,
+   "end": 3.4,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "Al contrario de lo",
+    "que la gente cree,"
+   ],
+   "start": 3.55,
+   "end": 5.27,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "yo prefiero mantener",
+    "la calidad,"
+   ],
+   "start": 5.73,
+   "end": 7.4,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "inclusive hasta",
+    "mejorarla."
+   ],
+   "start": 7.55,
+   "end": 9.5,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "Decidí aumentar",
+    "los precios"
+   ],
+   "start": 9.75,
+   "end": 11.45,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "de una de nuestras",
+    "pizzas más vendidas."
+   ],
+   "start": 11.45,
+   "end": 13.25,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "En este caso le tocó",
+    "la pizza Pomodoro,"
+   ],
+   "start": 13.6,
+   "end": 15.8,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "ya ustedes la conocen."
+   ],
+   "start": 15.9,
+   "end": 17.25,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "De $11,99",
+    "pasó a $14,99."
+   ],
+   "start": 17.45,
+   "end": 20.35,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "De esta manera, todas",
+    "las pizzas de BOGO"
+   ],
+   "start": 20.8,
+   "end": 23.35,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "subieron de precio."
+   ],
+   "start": 23.55,
+   "end": 24.75,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "Pero estas decisiones",
+    "no las tomamos"
+   ],
+   "start": 25.2,
+   "end": 26.65,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "nosotros nada más,"
+   ],
+   "start": 26.65,
+   "end": 27.8,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "las tomamos también",
+    "consultando"
+   ],
+   "start": 27.95,
+   "end": 29.35,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "a nuestros clientes,"
+   ],
+   "start": 29.35,
+   "end": 30.6,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "a nuestra gente que",
+    "nos prefiere cada día."
+   ],
+   "start": 30.75,
+   "end": 32.7,
+   "y": 1520,
+   "size": 68
+  }
+ ]
+}
