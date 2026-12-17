@@ -1,0 +1,50 @@
+{
+ "shots": [
+  {
+   "src": "SFX/cashea_shot.mp4",
+   "ss": 0,
+   "dur": 4.91,
+   "z0": 1.0,
+   "z1": 1.0,
+   "fx": 0.5,
+   "fy": 0.5,
+   "grade": "none"
+  }
+ ],
+ "audio": [],
+ "texts": [
+  {
+   "kind": "sub",
+   "lines": [
+    "Ahora BOGO",
+    "va a contar"
+   ],
+   "start": 0.15,
+   "end": 1.67,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "próximamente",
+    "con Cashea,"
+   ],
+   "start": 1.67,
+   "end": 3.47,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "donde vas a poder",
+    "adquirir"
+   ],
+   "start": 3.77,
+   "end": 4.94,
+   "y": 1520,
+   "size": 68
+  }
+ ]
+}
