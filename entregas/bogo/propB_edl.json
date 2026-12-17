@@ -1,0 +1,119 @@
+{
+ "shots": [
+  {
+   "src": "V2/M/IMG_4106.mov",
+   "ss": 0.85,
+   "dur": 3.2,
+   "z0": 1.0,
+   "z1": 1.06,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4110.mov",
+   "ss": 0.55,
+   "dur": 2.8,
+   "z0": 1.0,
+   "z1": 1.05,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/M/IMG_4100.mov",
+   "ss": 4.0,
+   "dur": 1.8,
+   "z0": 1.05,
+   "z1": 1.12,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "src": "V2/A/IMG_4101.mov",
+   "ss": 2.2,
+   "dur": 1.75,
+   "z0": 1.0,
+   "z1": 1.08,
+   "fx": 0.5,
+   "fy": 0.5
+  }
+ ],
+ "audio": [
+  {
+   "src": "V2/M/IMG_4106.mov",
+   "ss": 0.85,
+   "dur": 3.45,
+   "at": 0,
+   "gain": 1.46,
+   "fi": 0.03,
+   "fo": 0.08,
+   "hp": 80
+  },
+  {
+   "src": "V2/M/IMG_4110.mov",
+   "ss": 0.85,
+   "dur": 6.05,
+   "at": 3.5,
+   "gain": 1.32,
+   "fi": 0.08,
+   "fo": 0.25,
+   "hp": 80
+  }
+ ],
+ "texts": [
+  {
+   "kind": "sub",
+   "lines": [
+    "Soy dueño de un negocio",
+    "en Venezuela"
+   ],
+   "start": 0.05,
+   "end": 1.62,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "y decidí aumentar",
+    "los precios."
+   ],
+   "start": 1.62,
+   "end": 3.4,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "Al contrario de lo",
+    "que la gente cree,"
+   ],
+   "start": 3.55,
+   "end": 5.27,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "yo prefiero mantener",
+    "la calidad,"
+   ],
+   "start": 5.73,
+   "end": 7.4,
+   "y": 1520,
+   "size": 68
+  },
+  {
+   "kind": "sub",
+   "lines": [
+    "inclusive hasta",
+    "mejorarla."
+   ],
+   "start": 7.55,
+   "end": 9.5,
+   "y": 1520,
+   "size": 68
+  }
+ ]
+}
